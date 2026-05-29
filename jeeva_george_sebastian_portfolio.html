@@ -1,0 +1,486 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #0ea87e;
+    --accent-dim: #0ea87e22;
+    --accent-bright: #12dba6;
+    --bg: #0a0e12;
+    --bg2: #111720;
+    --bg3: #1a2333;
+    --text: #e8edf5;
+    --text2: #7a90a8;
+    --text3: #4a5f75;
+    --border: #1e2e42;
+    --tag-bg: #0d2030;
+    --tag-text: #4dc9a0;
+  }
+
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+
+  .noise {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .glow-orb {
+    position: fixed; width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, #0ea87e18 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .glow-orb.one { top: -200px; left: -200px; }
+  .glow-orb.two { bottom: -200px; right: -200px; background: radial-gradient(circle, #185fa518 0%, transparent 70%); }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    background: #0a0e12cc; backdrop-filter: blur(12px);
+    max-width: 100%;
+  }
+  .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { padding: 7rem 0 5rem; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-dim); border: 1px solid #0ea87e44; border-radius: 100px;
+    padding: 6px 14px; font-size: 0.75rem; font-weight: 500; color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem;
+  }
+  .hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.04em; color: var(--text); margin-bottom: 1.5rem;
+  }
+  .hero h1 .name-accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.15rem; color: var(--text2); max-width: 520px; line-height: 1.7;
+    margin-bottom: 2.5rem; font-weight: 400;
+  }
+
+  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+    font-family: 'Syne', sans-serif; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #001a12; }
+  .btn-primary:hover { background: var(--accent-bright); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2.5rem; border-top: 1px solid var(--border);
+  }
+  .stat-val { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -0.03em; }
+  .stat-label { font-size: 0.8rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 5rem 0; border-top: 1px solid var(--border); }
+  .sec-label {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 3rem;
+  }
+  .sec-label::before {
+    content: ''; display: block; width: 32px; height: 2px; background: var(--accent);
+  }
+  .sec-label span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { font-size: 1.05rem; color: var(--text2); line-height: 1.8; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  .edu-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .edu-icon {
+    width: 40px; height: 40px; border-radius: 8px; background: var(--accent-dim);
+    border: 1px solid #0ea87e33; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--accent); font-size: 18px;
+  }
+  .edu-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .edu-school { font-size: 0.9rem; color: var(--text2); }
+  .edu-year { font-size: 0.78rem; color: var(--text3); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-cat { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .skill-cat-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    background: var(--tag-bg); color: var(--tag-text); border: 1px solid #0ea87e22;
+    border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: #0ea87e55; transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--accent-dim);
+    border: 1px solid #0ea87e33; display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 22px;
+  }
+  .project-link-icon { color: var(--text3); font-size: 18px; transition: color 0.2s; }
+  .project-card:hover .project-link-icon { color: var(--accent); }
+
+  .project-name { font-size: 1.05rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .project-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.65; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .project-tag {
+    background: var(--tag-bg); color: var(--tag-text); border: 1px solid #0ea87e22;
+    border-radius: 5px; padding: 3px 8px; font-size: 0.72rem; font-family: 'DM Mono', monospace;
+  }
+
+  /* CONTACT */
+  .contact-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .contact-card {
+    flex: 1; min-width: 200px; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem; display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--accent-dim);
+    border: 1px solid #0ea87e33; display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 22px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.78rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-val { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-top: 2px; }
+
+  footer { padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center; }
+  footer p { font-size: 0.82rem; color: var(--text3); }
+  footer span { color: var(--accent); }
+</style>
+
+<div class="noise"></div>
+<div class="glow-orb one"></div>
+<div class="glow-orb two"></div>
+
+<nav>
+  <div class="nav-logo">J<span>.</span>George</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero" id="home" style="border:none; padding-bottom:4rem;">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Available for opportunities
+    </div>
+    <h1>Jeeva George<br><span class="name-accent">Sebastian.</span></h1>
+    <p class="hero-sub">
+      Software Developer & Game Developer crafting accessible, AI-powered experiences with React Native, Python, and a passion for human-centered design.
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#projects"><i class="ti ti-layout-grid" aria-hidden="true"></i> View Projects</a>
+      <a class="btn btn-ghost" href="https://github.com/Jeeva104" target="_blank"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/jeeva-george-sebastian-807bbb27b/" target="_blank"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">7+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-val">3+</div>
+        <div class="stat-label">Domains</div>
+      </div>
+      <div>
+        <div class="stat-val">1</div>
+        <div class="stat-label">Hackathon</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-label"><span>About Me</span></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm <strong>Jeeva George Sebastian</strong>, a software developer with a focus on building things that matter — accessible tools, AI-powered systems, and immersive game experiences.</p>
+        <p>My work spans <strong>computer vision</strong>, <strong>IoT & embedded systems</strong>, <strong>mobile development</strong>, and <strong>accessible game design</strong>. I enjoy solving real-world problems with creative technical solutions.</p>
+        <p>I've built gesture-controlled AI systems, healthcare platforms, games for blind children, and smart waste management — each project driven by a purpose beyond the code.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
+          <div>
+            <div class="edu-title">B.Tech / B.E. — Computer Science</div>
+            <div class="edu-school">Kerala, India</div>
+            <div class="edu-year">Undergraduate</div>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+          <div>
+            <div class="edu-title">CareHack Hackathon</div>
+            <div class="edu-school">Built AURA — accessible healthcare platform</div>
+            <div class="edu-year">Hackathon Participant</div>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+          <div>
+            <div class="edu-title">Kottayam, Kerala</div>
+            <div class="edu-school">India</div>
+            <div class="edu-year">Open to remote & on-site roles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-label"><span>Skills & Technologies</span></div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-title">Languages</div>
+        <div class="skill-pills">
+          <span class="pill">Python</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">TypeScript</span>
+          <span class="pill">C#</span>
+          <span class="pill">Java</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Mobile & Frontend</div>
+        <div class="skill-pills">
+          <span class="pill">React Native</span>
+          <span class="pill">Expo</span>
+          <span class="pill">React</span>
+          <span class="pill">Streamlit</span>
+          <span class="pill">Flask</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">AI & ML</div>
+        <div class="skill-pills">
+          <span class="pill">TensorFlow</span>
+          <span class="pill">MediaPipe</span>
+          <span class="pill">OpenCV</span>
+          <span class="pill">Computer Vision</span>
+          <span class="pill">AI Integrations</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Backend & Cloud</div>
+        <div class="skill-pills">
+          <span class="pill">Node.js</span>
+          <span class="pill">Supabase</span>
+          <span class="pill">Firebase</span>
+          <span class="pill">AWS</span>
+          <span class="pill">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">IoT & Embedded</div>
+        <div class="skill-pills">
+          <span class="pill">ESP32-CAM</span>
+          <span class="pill">ESP8266</span>
+          <span class="pill">Arduino</span>
+          <span class="pill">Servo Motors</span>
+          <span class="pill">Sensors</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Game & Design</div>
+        <div class="skill-pills">
+          <span class="pill">Unity</span>
+          <span class="pill">Audio APIs</span>
+          <span class="pill">Accessibility Design</span>
+          <span class="pill">AI Voice</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-label"><span>Projects</span></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-hand-finger" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">AirPointer</div>
+        <div class="project-desc">AI-powered gesture interaction system enabling touchless control of applications using real-time computer vision and hand gesture detection.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">MediaPipe</span>
+          <span class="project-tag">OpenCV</span>
+          <span class="project-tag">TensorFlow</span>
+          <span class="project-tag">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">AURA</div>
+        <div class="project-desc">Secure healthcare tracking & assistance platform from CareHack. Accessible medical record management, patient monitoring & emergency assistance.</div>
+        <div class="project-tags">
+          <span class="project-tag">React Native</span>
+          <span class="project-tag">Expo</span>
+          <span class="project-tag">Supabase</span>
+          <span class="project-tag">Node.js</span>
+          <span class="project-tag">Firebase</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-headphones" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">Echo Adventure</div>
+        <div class="project-desc">Audio-driven adventure game for blind and low-vision children. Sound cues, narration, and interactive audio storytelling for an accessible gaming experience.</div>
+        <div class="project-tags">
+          <span class="project-tag">Unity</span>
+          <span class="project-tag">React Native</span>
+          <span class="project-tag">C#</span>
+          <span class="project-tag">AI Voice</span>
+          <span class="project-tag">Audio APIs</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-recycle" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">iBin</div>
+        <div class="project-desc">AI-enabled smart waste segregation system with IoT fill-level monitoring and cloud connectivity. Automates bin operations using computer vision.</div>
+        <div class="project-tags">
+          <span class="project-tag">ESP32-CAM</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">AWS</span>
+          <span class="project-tag">ML</span>
+          <span class="project-tag">Computer Vision</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-car" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">AutoVitals</div>
+        <div class="project-desc">Smart vehicle monitoring & diagnostics system tracking health parameters, performance, and predictive maintenance insights using IoT and AI. Final year project.</div>
+        <div class="project-tags">
+          <span class="project-tag">IoT</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">ML</span>
+          <span class="project-tag">Embedded</span>
+          <span class="project-tag">Cloud</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-camera" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">Event Snap</div>
+        <div class="project-desc">Platform for capturing and managing event moments with seamless media organization and sharing features built for efficiency.</div>
+        <div class="project-tags">
+          <span class="project-tag">React Native</span>
+          <span class="project-tag">Expo</span>
+          <span class="project-tag">Supabase</span>
+          <span class="project-tag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon"><i class="ti ti-radar" aria-hidden="true"></i></div>
+          <i class="ti ti-arrow-up-right project-link-icon" aria-hidden="true"></i>
+        </div>
+        <div class="project-name">Publisher Radar</div>
+        <div class="project-desc">Tool for discovering, tracking, and analyzing publishers and publishing opportunities with data visualization and trend analysis.</div>
+        <div class="project-tags">
+          <span class="project-tag">React Native</span>
+          <span class="project-tag">Supabase</span>
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Data Viz</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-label"><span>Get in Touch</span></div>
+    <p style="color:var(--text2); font-size:1rem; max-width:500px; line-height:1.7; margin-bottom:2rem;">
+      Open to collaborations, internships, and full-time roles. Reach out on any platform below.
+    </p>
+    <div class="contact-row">
+      <a class="contact-card" href="https://github.com/Jeeva104" target="_blank">
+        <div class="contact-icon"><i class="ti ti-brand-github" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-val">Jeeva104</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/jeeva-george-sebastian-807bbb27b/" target="_blank">
+        <div class="contact-icon"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">Jeeva George Sebastian</div>
+        </div>
+      </a>
+      <a class="contact-card" href="mailto:jeevageorgesebastian@email.com">
+        <div class="contact-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">Send a message</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Built with purpose by <span>Jeeva George Sebastian</span> · Kerala, India</p>
+</footer>
